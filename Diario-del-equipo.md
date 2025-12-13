@@ -1,4 +1,3 @@
-# Diario del Equipo
 **[Mermaid-hub]**
 
 **Grupo [2]** 
