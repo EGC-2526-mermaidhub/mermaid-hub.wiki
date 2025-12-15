@@ -31,7 +31,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item| Dificul
 [Pérez Vélez, Manuel](https://github.com/manuelperez00) | 64 | 20| 2.010 | 13 | 6 | Draft Dataset / Add donwload counter for datasets | Medium / Low |
 [Sánchez García, Manuel Jesús](https://github.com/manueljsanchezg) | 70 | 43 | 1.010 | 18| 18 | Automatic dataset recommendation / Fakenodo:simulate Zenodo | High / Mandatory |
 [Vargas Sáez, Pablo](https://github.com/paabloo15) | 60 | 20 | 956 | 20 | 7 | Add download counter for datasets / Trending datasets | Low / Medium |
-**TOTAL** | tHH  | 163 | 10.911 | tZZ | 48 | | H (2)/M(2)/L(2) |
+**TOTAL** | tHH  | 163 | 10.911 | tZZ | 49 | | H (2)/M(2)/L(2) |
 
 ## Resumen ejecutivo
 Mermaid-hub es un repositorio de diagramas mmd que ayuda a la gestión e interacción de estos con la comunidad, desarrollada con las técnicas y buenas prácticas que se enseñan en la asignatura Evolución y Gestión de la Configuración. Este documento resume muy brevemente los aspectos clave del proyecto: la metodología que se ha seguido durante el desarrollo, cambios realizados, diferentes entornos sobre los que se ha trabajado y la funcionalidad general de la aplicación.  
