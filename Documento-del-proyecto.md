@@ -183,6 +183,13 @@ Todos los miembros del proyecto han trabajado con las mismas versiones de estas 
 
 El sistema permite diferentes formas de ejecución en entorno de desarrollo. A continuación se detallan las **herramientas adicionales necesarias en cada caso**.
 
+**Ojo**: Si queremos que funcionen los hooks de git que corren los linters debemos tener un entorno virtual de python como se indica en la Instalación en entorno local y hacer los siguientes comandos:
+
+```bash
+pip install pre-commit
+pre-commit install
+```
+
 ---
 
 ### Instalación en entorno local
