@@ -535,3 +535,18 @@ rm -r .vagrant
 ```
 
 Siguiendo estos pasos, es posible gestionar de forma eficiente el ciclo de vida de la máquina virtual utilizada para el desarrollo del proyecto.
+
+
+### Ejercicio de propuesta de cambio
+
+### Conclusiones y trabajo futuro
+La principal conclusión obtenida es que, aunque el trabajo en equipo puede parecer complejo en una primera aproximación, el uso de herramientas de automatización y aislamiento, como GitHub Actions y Docker, simplifica notablemente el proceso. Estas herramientas permiten eliminar problemas habituales relacionados con incompatibilidades de versiones o configuraciones del entorno, facilitando así un desarrollo más estable y reproducible.
+
+Asimismo, se ha comprobado que seguir una metodología como EGC Flow, basada en Trunk Based Development, resulta más sencilla y, al mismo tiempo, más eficiente y satisfactoria que otras metodologías tradicionales como GitFlow. La reducción del número de ramas y la menor necesidad de revisiones constantes contribuyen a un flujo de trabajo más ágil y a una mayor productividad del equipo.
+
+Por otro lado, el proyecto ha permitido mejorar significativamente el uso de Git, fomentando la realización de commits más atómicos y descriptivos. Esto facilita la trazabilidad de los cambios y el mantenimiento del código, evitando commits excesivamente grandes que modifican numerosos archivos sin un propósito claramente definido.
+
+Como líneas de trabajo futuro, se proponen las siguientes mejoras:
+- Migrar los archivos de datasets a un servidor o a un proveedor de almacenamiento externo.
+- Implementar un modelo de recomendación basado en técnicas de Machine Learning.
+- Incorporar un sistema de versionado para los distintos modelos MMD.
