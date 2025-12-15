@@ -543,18 +543,31 @@ rm -r .vagrant
 
 Siguiendo estos pasos, es posible gestionar de forma eficiente el ciclo de vida de la máquina virtual utilizada para el desarrollo del proyecto.
 
+### Aclaración sobre los tests
+
+Hemos incluido una **variable de entorno** para desactivar el *rate-limit* del login y así poder ejecutar correctamente los tests de Locust.
+
+- Si `LOAD_TESTS=TRUE`:
+  - Se **desactiva el rate-limit**, permitiendo que muchos usuarios se logueen simultáneamente.
+  - Esto permite probar la **carga del sistema** de manera efectiva.
+  - Además, evita que el rate-limit interfiera con la correcta ejecución de los tests de Selenium, que requieren realizar muchos logins.
+
+- Si `LOAD_TESTS=FALSE`:
+  - Se **activa el rate-limit**.
+
+- Si no se define la variable:
+  - Por **defecto** funciona como si estuviera a `FALSE`.
+
+---
 
 ### Ejercicio de propuesta de cambio
 
 El cambio propuesto consiste en modificar el **color de fondo del número de modelos Mermaid** en un dataset. Actualmente es negro y se quiere cambiar a **azul**. A continuación se describe el flujo de trabajo completo, incluyendo bugfix.
 
----
 
 ### Cambio de color de fondo del contador de modelos Mermaid
 
 El cambio propuesto consiste en modificar el **color de fondo del número de modelos Mermaid** en un dataset. Actualmente es negro y se quiere cambiar a azul. A continuación se describe el flujo de trabajo completo, incluyendo bugfix y subida a producción.
-
----
 
 ### Flujo de trabajo principal
 
