@@ -29,7 +29,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item| Dificul
 [De Dueñas Gutiérrez, Francisco Jose](https://github.com/fradegut) | 54 | 9 | 827 | 8 | 4 | Rate limiting in login| Low |
 [Jiménez Díaz, Daniel](https://github.com/danjimdia1) | 70 | 24 | 3.185 | 51 | 10 | Evolving uvlhub into mermaidhub / Upload from Gthub - Zip | Mandatory / High |
 [Pérez Vélez, Manuel](https://github.com/manuelperez00) | 64 | 20| 2.010 | 13 | 6 | Draft Dataset / Add donwload counter for datasets | Medium / Low |
-[Sánchez García, Manuel Jesús](https://github.com/manueljsanchezg) | 70 | 43 | 1.010 | 18| 18 | Automatic dataset recommendation / Fakenodo:simulate Zenodo | High / Mandatory |
+[Sánchez García, Manuel Jesús](https://github.com/manueljsanchezg) | 70 | 47 | 1.014 | 18| 18 | Automatic dataset recommendation / Fakenodo:simulate Zenodo | High / Mandatory |
 [Vargas Sáez, Pablo](https://github.com/paabloo15) | 60 | 20 | 956 | 20 | 7 | Add download counter for datasets / Trending datasets | Low / Medium |
 **TOTAL** | 388  | 164 | 10.911 | 133 | 49 | | H (2)/M(2)/L(2) |
 
