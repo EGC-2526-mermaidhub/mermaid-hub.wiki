@@ -543,16 +543,22 @@ El cambio propuesto consiste en modificar el **color de fondo del número de mod
 
 ---
 
-## 📝 Flujo de trabajo principal
+# Cambio de color de fondo del contador de modelos Mermaid
 
-### 1️⃣ Creación de la Issue
+El cambio propuesto consiste en modificar el **color de fondo del número de modelos Mermaid** en un dataset. Actualmente es negro y se quiere cambiar a azul. A continuación se describe el flujo de trabajo completo, incluyendo bugfix y subida a producción.
+
+---
+
+### Flujo de trabajo principal
+
+#### 1. Creación de la Issue
 
 * Alguien del equipo crea una nueva issue.
 * Se selecciona la plantilla `New Task` (para pequeñas tareas o subtareas de WI).
 * Se completa toda la plantilla, se agregan etiquetas, se asocia al tablero y milestone correspondiente.
 * Se asigna a un miembro del equipo, que llamaremos **X**.
 
-### 2️⃣ Creación de la rama
+#### 2. Creación de la rama
 
 El desarrollador **X** crea una rama a partir de `trunk`:
 
@@ -562,12 +568,12 @@ git pull origin trunk       # Actualizar trunk
 git checkout -b feat/change-dataset-models-counter-bg-color  # Crear nueva rama
 ```
 
-### 3️⃣ Realización del cambio
+#### 3. Realización del cambio
 
 * X realiza el cambio en el template correspondiente.
 * Corre la aplicación en local para verificar que el **color de fondo se ha cambiado a azul**.
 
-### 4️⃣ Commit de los cambios
+#### 4. Commit de los cambios
 
 * Se pasan los cambios al área de staging:
 
@@ -585,7 +591,7 @@ git commit -m "refactor(Dataset): change mermaid models counter bg color"
 
 > Opcional: cerrar la issue con `#XX` al final del commit o hacerlo manualmente.
 
-### 5️⃣ Merge a trunk
+#### 5. Merge a trunk
 
 * Cambiar a la rama trunk:
 
@@ -606,7 +612,7 @@ git merge feat/change-dataset-models-counter-bg-color
 git push origin trunk
 ```
 
-### 6️⃣ Ejecución de workflows
+#### 6. Ejecución de workflows
 
 * Se ejecutan los siguientes workflows automáticamente:
 
@@ -616,21 +622,21 @@ git push origin trunk
 
 * Si los tests pasan, se desplegará en **Render** al servidor de preproducción desde la rama `trunk`.
 
-### 7️⃣ Verificación
+#### 7. Verificación
 
 * Otro desarrollador puede revisar los cambios tanto en **preproducción** como en **local**, trayendo los últimos cambios.
 
 ---
 
-## ⚠️ Bugfix: Corrección del color incorrecto
+### Bugfix: Corrección del color incorrecto
 
-### 1️⃣ Detección del bug
+#### 1. Detección del bug
 
 * El desarrollador **Y** revisa preproducción.
 * Se da cuenta de que el **color de fondo es verde**, no azul.
 * Se crea una nueva issue de **bugfix**, asignada a **Z**.
 
-### 2️⃣ Creación de la rama para el bugfix
+#### 2. Creación de la rama para el bugfix
 
 El desarrollador **Z** crea una rama a partir de `trunk`:
 
@@ -640,17 +646,32 @@ git pull origin trunk
 git checkout -b bugfix/fix-dataset-models-counter-bg-color
 ```
 
-### 3️⃣ Arreglo del bug
+#### 3. Arreglo del bug
 
 * Z corrige el color de fondo.
 * Ejecuta la aplicación en local.
 * Verifica mediante el inspector de código que el color RGB sea **verde** antes del cambio y lo corrige a **azul**.
 
-### 4️⃣ Commit y Merge del bugfix
+#### 4. Commit y Merge del bugfix
 
 * Se siguen los mismos pasos de **commit**, **merge** y **push** que en el flujo principal, asegurando que el bug quede solucionado y se despliegue correctamente en preproducción.
 
+---
 
+### Subida a producción
+
+* Una vez se hayan hecho varios cambios en la aplicación, el desarrollador **W** actualiza su rama `trunk`.
+* Cambia a la rama `main` y hace un merge.
+* Se sube la rama `main` al repositorio remoto con todos los últimos cambios.
+* Deben pasar los workflows y esta vez se subirán los cambios al servidor de producción.
+* Una vez confirmada la subida a producción, se crea una nueva tag siguiendo **semantic versioning**:
+
+```bash
+git tag -a vX.Y.Z -m "Mensaje"  # Mensaje breve describiendo cambios y errores corregidos
+```
+
+* En el ejemplo, como es un cambio menor, se aumenta la versión minor (Z) en 1.
+* Finalmente, se sube la tag al repositorio remoto.
 
 
 
