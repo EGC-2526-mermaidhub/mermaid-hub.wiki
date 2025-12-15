@@ -539,6 +539,25 @@ Siguiendo estos pasos, es posible gestionar de forma eficiente el ciclo de vida 
 
 ### Ejercicio de propuesta de cambio
 
+El cambio propuesto es cambiar el color de fondo del número de modelos mermaid que tiene un dataset. Actualmente el color de fondo es negro, y lo queremos cambiar a azul. Veremos cómo se hace el flujo de trabajo.
+- En primer lugar alguien del equipo crea una nueva issue y se selecciona la plantilla de `New Task`, que está hecha específicamente para pequeñas tareas, o subtareas de WI. Se rellena toda la plantilla, se ponen las etiquetas correspondientes, se asocian al tablero y al milestone correspondiente y se le asigna a uno de los miembros del equipo, a partir de ahora le llamaremos X al desarrollador que se encargará de esta tarea.
+- En segundo lugar el desarrollador X procede crearse una rama a partir de la rama trunk, por lo que en su entorno de desarrollo hace los siguientes comandos, primero `git checkout trunk`, para asegurarse de que está en la rama trunk, luego git pull origin trunk, para tener trunk actualizado. Después se crea una nueva rama `git checkout -b feat/change-dataset-models-counter-bg-color`, esto para crear la rama y posicionarse en ella para trabajar.
+- En tercer lugar el desarrollador se dispone a hace el cambio, y como es en el template corre la aplicación en local para ver que efectivamente se ha cambiado el color.
+- En cuarto lugar el desarrollador X pasará los cambios al stagging área de git, en este caso es sólo un archivo por lo que puede hacer `git add .`, si tubiese más de un archivo podría hacer lo siguiente: `git add ./app/modules/dataset/templates/view_dataset.html` .Después hara un commit siguiendo conventional commit, del cambio que acaba de hacer, en este caso es un pequeño refactor en el template de view_dataset.html, por lo que un ejemplo de commit sería el siguiente: `git commit -m "refactor(Dataset): change mermaid models counter bg color"`, (adicionalmente podría cerrar la issue al final poniendo #XX donde XX es el número de la issue correspondiente o cerrarla a mano).
+- En quinto lugar el desarrollador X cambiará a la rama trunk con un `git checkout trunk`, luego fusionará los cambios que ha hecho en la otra rama con un `git merge feat/change-dataset-models-counter-bg-color`. Si surgiese algún conflicto se debe solucionar. Después se hará un `git push origin trunk` para subir los cambios al repositorio remoto. 
+- Una vez subido los cambio se ejecutarán los siguientes workflows: Verificar sintaxis de conventional commit, verificar el formato del código y correrá los tests para ver si todos ejecutan correctamente.
+- Si el workflow de test pasa correctamente, automáticamente se correrá el workflow para desplegar en render en este casom como se ha subido desde la rama trunk, se subira al servidor de preproducción
+- Luego otro desarrollador ya podrá ver los cambios tanto en el servidor de preproducción como en local si se trae los nuevo cambios
+
+¡¡¡Cuidado un bugfix!!!
+- El desarrollador Y ha estado viendo el servidor de preproducción, y se ha dado cuenta de que el color de fondo que ha puesto el desarrollador X ha sido de color verde y no azul, este desarrollador era daltónico y se ha confundido al poner los colores.
+- Ahora el desarrollado Y crea una nueva issue en este caso de bugfix, y rellena el template, tal y cómo mencionamos antes. Ahora esta issue se la Asigna al desarrollador Z.
+-
+
+
+
+
+
 ### Conclusiones y trabajo futuro
 La principal conclusión obtenida es que, aunque el trabajo en equipo puede parecer complejo en una primera aproximación, el uso de herramientas de automatización y aislamiento, como GitHub Actions y Docker, simplifica notablemente el proceso. Estas herramientas permiten eliminar problemas habituales relacionados con incompatibilidades de versiones o configuraciones del entorno, facilitando así un desarrollo más estable y reproducible.
 
