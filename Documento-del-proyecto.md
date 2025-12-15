@@ -147,31 +147,82 @@ Además de los grandes cambios generados por los WI, se han realizado varios cam
 - Hook linter --> Se han añadido un hook pre-commit para asegurar que las modificaciones realizadas sigan las convenciones de los 3 linters que usamos (flake, black, isort). Este hook comprueba si se siguen las políticas de los 3 linters, y en caso negativo, corta el commit y realiza los cambios necesarios.
 - Plantilla Commits --> Se ha añadido una plantilla para asegurar el uso de conventional commits
 
-## Visión global del proceso de desarrollo
+# Visión global del proceso de desarrollo
 
-### Entorno de desarrollo
+## Entorno de desarrollo
 
 El entorno de desarrollo utilizado para la realización del proyecto se basa en herramientas y tecnologías ampliamente utilizadas en entornos profesionales, garantizando portabilidad, reproducibilidad y facilidad de despliegue.
 
-**Sistema operativo**
-El sistema operativo empleado ha sido **Ubuntu 24.04 LTS (Long Term Support)**, lo que proporciona estabilidad y soporte a largo plazo durante el desarrollo del proyecto.
+---
 
-**Lenguaje de programación**
+## Herramientas generales del proyecto
+
+Estas herramientas son **comunes a todos los entornos de desarrollo**, independientemente del método de instalación elegido (local, Docker o Vagrant).
+
+### Sistema operativo
+
+El sistema operativo empleado durante el desarrollo ha sido **Ubuntu 24.04 LTS (Long Term Support)**, lo que proporciona estabilidad y soporte a largo plazo.
+
+### Lenguaje de programación
+
 El lenguaje de programación principal utilizado es **Python 3.12**.
 
-**Editor de código**
+### Editor de código
+
 Como editor de código se ha utilizado **Visual Studio Code (versión 1.107)**, debido a su ligereza, extensibilidad y excelente integración con Python, Git y herramientas de desarrollo.
 
-#### Herramientas y versiones
+### Control de versiones
 
-Las principales herramientas empleadas en el entorno de desarrollo son las siguientes:
+- **Git:** versión 2.43, utilizado para el control de versiones y la gestión del repositorio remoto en GitHub.
 
-* **Git:** versión 2.43, utilizado para el control de versiones y la gestión del repositorio remoto en GitHub.
-* **Docker:** versión 28.5, empleado para la creación y gestión de contenedores.
-* **Vagrant:** versión 2.4, utilizado para la creación y gestión de máquinas virtuales reproducibles.
-* **Ansible:** versión 2.16, usado para la automatización y configuración del entorno.
+Todos los miembros del proyecto han trabajado con las mismas versiones de estas herramientas, garantizando la homogeneidad del entorno.
 
-Todos los miembros del proyecto han trabajado con el mismo entorno de desarrollo y versiones de herramientas, garantizando la homogeneidad del sistema.
+---
+
+## Herramientas específicas según el tipo de instalación
+
+El sistema permite diferentes formas de ejecución en entorno de desarrollo. A continuación se detallan las **herramientas adicionales necesarias en cada caso**.
+
+---
+
+### Instalación en entorno local
+
+Esta modalidad requiere la instalación manual de las dependencias en el sistema anfitrión.
+
+#### Herramientas necesarias
+
+Además de las herramientas generales, es necesario disponer de:
+
+- **Python 3.12**
+- **MariaDB**
+- **Visual Studio Code** (opcional, pero recomendado)
+
+---
+
+### Instalación y ejecución mediante Docker
+
+Esta modalidad permite ejecutar la aplicación en contenedores, evitando la instalación manual de dependencias.
+
+#### Herramientas necesarias
+
+Además de las herramientas generales, es necesario disponer de:
+
+- **Docker:** versión **28.5**
+- **Docker Compose**, incluido en la instalación de Docker para esta versión
+
+---
+
+### Instalación y ejecución mediante Vagrant
+
+Esta modalidad permite trabajar sobre una máquina virtual completamente configurada y provisionada automáticamente.
+
+#### Herramientas necesarias
+
+Además de las herramientas generales, es necesario disponer de:
+
+- **Vagrant:** versión **2.4**
+- **Ansible:** versión **2.16**
+- **VirtualBox**
 
 ---
 
