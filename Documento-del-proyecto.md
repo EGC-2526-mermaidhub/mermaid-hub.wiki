@@ -230,17 +230,6 @@ Además de las herramientas generales, es necesario disponer de:
 
 Para facilitar el desarrollo, el sistema permite diferentes formas de instalación. En este documento se describe el proceso de **instalación en entorno local**, que requiere la configuración manual de las dependencias principales.
 
-### Requisitos previos
-
-Antes de comenzar, es necesario disponer de los siguientes elementos instalados en el sistema:
-
-* Python 3.12
-* Git
-* MariaDB
-* Visual Studio Code (opcional, pero recomendado)
-
----
-
 ### Clonado del repositorio
 
 En primer lugar, se clona el repositorio del proyecto desde GitHub y se accede a su directorio raíz:
@@ -448,16 +437,6 @@ docker compose -f docker/docker-compose.dev.yml up -d --build
 ## Instalación y ejecución mediante Vagrant
 
 Otra alternativa de despliegue en entorno de desarrollo es el uso de **Vagrant**, junto con **Ansible** y **VirtualBox**, lo que permite trabajar con una máquina virtual completamente configurada.
-
-### Requisitos previos
-
-Es necesario tener instalados los siguientes componentes en el sistema anfitrión:
-
-* Vagrant
-* Ansible
-* VirtualBox
-
-> ⚠️ **Nota importante:** Este procedimiento está destinado exclusivamente a entornos de desarrollo.
 
 ### Limpieza previa recomendada
 
