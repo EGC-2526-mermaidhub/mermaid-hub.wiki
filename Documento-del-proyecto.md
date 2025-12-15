@@ -673,7 +673,9 @@ git tag -a vX.Y.Z -m "Mensaje"  # Mensaje breve describiendo cambios y errores c
 * En el ejemplo, como es un cambio menor, se aumenta la versión minor (Z) en 1.
 * Finalmente, se sube la tag al repositorio remoto.
 
-
+```bash
+git push origin vX.Y.Z
+```
 
 ### Conclusiones y trabajo futuro
 La principal conclusión obtenida es que, aunque el trabajo en equipo puede parecer complejo en una primera aproximación, el uso de herramientas de automatización y aislamiento, como GitHub Actions y Docker, simplifica notablemente el proceso. Estas herramientas permiten eliminar problemas habituales relacionados con incompatibilidades de versiones o configuraciones del entorno, facilitando así un desarrollo más estable y reproducible.
