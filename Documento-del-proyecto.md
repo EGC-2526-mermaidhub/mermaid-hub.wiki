@@ -146,3 +146,362 @@ Además de los grandes cambios generados por los WI, se han realizado varios cam
 - Adición del workflow Safety Scan --> Se ha añadido este workflow para crear un reporte de las vulnerabilidades de las dependencias que se ejecuta cada 4 días
 - Hook linter --> Se han añadido un hook pre-commit para asegurar que las modificaciones realizadas sigan las convenciones de los 3 linters que usamos (flake, black, isort). Este hook comprueba si se siguen las políticas de los 3 linters, y en caso negativo, corta el commit y realiza los cambios necesarios.
 - Plantilla Commits --> Se ha añadido una plantilla para asegurar el uso de conventional commits
+
+## Visión global del proceso de desarrollo
+
+### Entorno de desarrollo
+
+El entorno de desarrollo utilizado para la realización del proyecto se basa en herramientas y tecnologías ampliamente utilizadas en entornos profesionales, garantizando portabilidad, reproducibilidad y facilidad de despliegue.
+
+**Sistema operativo**
+El sistema operativo empleado ha sido **Ubuntu 24.04 LTS (Long Term Support)**, lo que proporciona estabilidad y soporte a largo plazo durante el desarrollo del proyecto.
+
+**Lenguaje de programación**
+El lenguaje de programación principal utilizado es **Python 3.12**.
+
+**Editor de código**
+Como editor de código se ha utilizado **Visual Studio Code (versión 1.107)**, debido a su ligereza, extensibilidad y excelente integración con Python, Git y herramientas de desarrollo.
+
+#### Herramientas y versiones
+
+Las principales herramientas empleadas en el entorno de desarrollo son las siguientes:
+
+* **Git:** versión 2.43, utilizado para el control de versiones y la gestión del repositorio remoto en GitHub.
+* **Docker:** versión 28.5, empleado para la creación y gestión de contenedores.
+* **Vagrant:** versión 2.4, utilizado para la creación y gestión de máquinas virtuales reproducibles.
+* **Ansible:** versión 2.16, usado para la automatización y configuración del entorno.
+
+Todos los miembros del proyecto han trabajado con el mismo entorno de desarrollo y versiones de herramientas, garantizando la homogeneidad del sistema.
+
+---
+
+## Instalación y puesta en marcha del sistema
+
+Para facilitar el desarrollo, el sistema permite diferentes formas de instalación. En este documento se describe el proceso de **instalación en entorno local**, que requiere la configuración manual de las dependencias principales.
+
+### Requisitos previos
+
+Antes de comenzar, es necesario disponer de los siguientes elementos instalados en el sistema:
+
+* Python 3.12
+* Git
+* MariaDB
+* Visual Studio Code (opcional, pero recomendado)
+
+---
+
+### Clonado del repositorio
+
+En primer lugar, se clona el repositorio del proyecto desde GitHub y se accede a su directorio raíz:
+
+```bash
+git clone https://github.com/EGC-2526-mermaidhub/mermaid-hub.git
+cd mermaid-hub
+```
+
+---
+
+### Configuración de la base de datos
+
+#### Instalación de MariaDB
+
+El sistema utiliza una base de datos relacional para el almacenamiento persistente de la información. Para ello, se emplea **MariaDB**, disponible en los repositorios oficiales de Ubuntu.
+
+```bash
+sudo apt install mariadb-server -y
+```
+
+Una vez instalado, se inicia el servicio:
+
+```bash
+sudo systemctl start mariadb
+```
+
+#### Configuración inicial de seguridad
+
+Se ejecuta el script de configuración segura de MariaDB para establecer los parámetros básicos de seguridad:
+
+```bash
+sudo mysql_secure_installation
+```
+
+Durante este proceso se utilizan los valores recomendados por defecto y se define una contraseña para el usuario administrador (`root`).
+
+#### Creación de bases de datos y usuarios
+
+Tras la configuración inicial, se accede a la consola de MariaDB:
+
+```bash
+sudo mysql -u root -p
+```
+
+Dentro de la consola se crean las bases de datos necesarias para el entorno de desarrollo y pruebas, así como el usuario de la aplicación:
+
+```sql
+CREATE DATABASE uvlhubdb;
+CREATE DATABASE uvlhubdb_test;
+CREATE USER 'uvlhubdb_user'@'localhost' IDENTIFIED BY 'uvlhubdb_password';
+GRANT ALL PRIVILEGES ON uvlhubdb.* TO 'uvlhubdb_user'@'localhost';
+GRANT ALL PRIVILEGES ON uvlhubdb_test.* TO 'uvlhubdb_user'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+```
+
+---
+
+### Configuración del entorno de la aplicación
+
+#### Variables de entorno
+
+Para que la aplicación pueda conectarse correctamente a la base de datos y a otros servicios, es necesario definir una serie de variables de entorno. Para ello, se utiliza un archivo `.env` a partir de una plantilla base:
+
+```bash
+cp .env.local.example .env
+```
+
+#### Ignorar el módulo webhook
+
+El módulo `webhook` solo es necesario en entornos de despliegue con Docker y preproducción. Para evitar conflictos durante el desarrollo local, se indica que este módulo debe ser ignorado:
+
+```bash
+echo "webhook" > .moduleignore
+```
+
+---
+
+### Instalación de dependencias
+
+#### Creación y activación del entorno virtual
+
+Para aislar las dependencias del proyecto, se crea un entorno virtual de Python:
+
+```bash
+sudo apt install python3.12-venv
+python3.12 -m venv venv
+source venv/bin/activate
+```
+
+#### Instalación de dependencias Python
+
+Se actualiza `pip` y se instalan las dependencias definidas en el archivo `requirements.txt`:
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+#### Instalación de Rosemary en modo editable
+
+El proyecto utiliza **Rosemary**, una herramienta CLI para facilitar tareas de desarrollo. Al tratarse de un paquete en desarrollo, se instala en modo editable:
+
+```bash
+pip install -e ./
+```
+
+Para comprobar que la instalación ha sido correcta, se ejecuta el siguiente comando:
+
+```bash
+rosemary
+```
+
+---
+
+### Ejecución de la aplicación
+
+#### Aplicación de migraciones
+
+Antes de ejecutar la aplicación, es necesario crear las tablas y relaciones en la base de datos mediante migraciones:
+
+```bash
+flask db upgrade
+```
+
+#### Poblado de la base de datos
+
+Se cargan datos de prueba para facilitar la navegación y pruebas durante el desarrollo:
+
+```bash
+rosemary db:seed
+```
+
+#### Arranque del servidor de desarrollo
+
+Finalmente, se lanza el servidor de desarrollo de Flask:
+
+```bash
+flask run --host=0.0.0.0 --reload --debug
+```
+
+Los parámetros utilizados permiten que la aplicación sea accesible desde otras máquinas de la red, se reinicie automáticamente ante cambios en el código y muestre información detallada en caso de errores, facilitando así el proceso de desarrollo y depuración.
+
+---
+
+## Instalación y ejecución mediante Docker
+
+Como alternativa a la instalación local, el sistema permite su ejecución mediante **Docker**, lo que facilita la reproducibilidad del entorno y evita la instalación manual de dependencias.
+
+### Configuración del entorno
+
+En primer lugar, se debe copiar el archivo de variables de entorno específico para Docker:
+
+```bash
+cp .env.docker.example .env
+```
+
+### Arranque de los contenedores
+
+Para iniciar la aplicación en modo desarrollo, se utiliza el archivo `docker-compose.dev.yml`, ubicado en el directorio `docker`:
+
+```bash
+docker compose -f docker/docker-compose.dev.yml up -d
+```
+
+El parámetro `-d` permite que los contenedores se ejecuten en segundo plano.
+
+### Verificación del estado de los contenedores
+
+Para comprobar que los contenedores están ejecutándose correctamente:
+
+```bash
+docker ps
+```
+
+Si todo ha funcionado correctamente, la aplicación estará disponible en **[http://localhost/](http://localhost)**.
+
+### Detención de los contenedores
+
+Para detener los contenedores sin eliminar los volúmenes:
+
+```bash
+docker compose -f docker/docker-compose.dev.yml down
+```
+
+#### Eliminación de contenedores y volúmenes
+
+En caso de necesitar una limpieza completa (incluyendo volúmenes, especialmente útil para MariaDB):
+
+```bash
+docker compose -f docker/docker-compose.dev.yml down -v
+```
+
+### Reconstrucción de imágenes
+
+Si se realizan cambios en los archivos `Dockerfile` o `docker-compose`, es necesario reconstruir las imágenes:
+
+```bash
+docker compose -f docker/docker-compose.dev.yml up -d --build
+```
+
+---
+
+## Instalación y ejecución mediante Vagrant
+
+Otra alternativa de despliegue en entorno de desarrollo es el uso de **Vagrant**, junto con **Ansible** y **VirtualBox**, lo que permite trabajar con una máquina virtual completamente configurada.
+
+### Requisitos previos
+
+Es necesario tener instalados los siguientes componentes en el sistema anfitrión:
+
+* Vagrant
+* Ansible
+* VirtualBox
+
+> ⚠️ **Nota importante:** Este procedimiento está destinado exclusivamente a entornos de desarrollo.
+
+### Limpieza previa recomendada
+
+Para evitar conflictos de permisos o configuraciones previas, se recomienda eliminar los siguientes archivos y carpetas si existen en la raíz del proyecto:
+
+```bash
+rm -r uploads
+rm -r rosemary.egg-info
+rm app.log*
+```
+
+### Configuración del entorno
+
+Se copian las variables de entorno específicas para Vagrant:
+
+```bash
+cp .env.vagrant.example .env
+```
+
+### Uso de Vagrant
+
+Todos los comandos de Vagrant deben ejecutarse desde el directorio `vagrant` del proyecto:
+
+```bash
+cd vagrant
+```
+
+#### Arranque de la máquina virtual
+
+Para crear y arrancar la máquina virtual:
+
+```bash
+vagrant up
+```
+
+Si el proceso finaliza correctamente, la aplicación estará disponible en **[http://localhost:5000/](http://localhost:5000)**.
+
+#### Acceso a la máquina virtual
+
+Para acceder a la consola interna de la máquina virtual:
+
+```bash
+vagrant ssh
+```
+
+Para salir de la máquina virtual:
+
+```bash
+exit
+```
+
+#### Reaprovisionamiento de la máquina virtual
+
+Si se realizan cambios en los scripts de provisión:
+
+* Con la máquina apagada:
+
+```bash
+vagrant up --provision
+```
+
+* Con la máquina encendida:
+
+```bash
+vagrant reload --provision
+```
+
+#### Estado de la máquina virtual
+
+Para comprobar el estado de la máquina virtual:
+
+```bash
+vagrant status
+```
+
+#### Detención de la máquina virtual
+
+Para detener la máquina virtual:
+
+```bash
+vagrant halt
+```
+
+#### Eliminación de la máquina virtual
+
+Para eliminar completamente la máquina virtual y sus datos:
+
+```bash
+vagrant destroy
+```
+
+Además, es recomendable eliminar el directorio `.vagrant` para evitar conflictos con configuraciones anteriores:
+
+```bash
+rm -r .vagrant
+```
+
+Siguiendo estos pasos, es posible gestionar de forma eficiente el ciclo de vida de la máquina virtual utilizada para el desarrollo del proyecto.
