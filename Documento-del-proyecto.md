@@ -6,12 +6,12 @@
 
 | Miembro | Implicación |
 | ------------- | ------------- |
-| [Clavijo Martínez Javier](https://github.com/Javclamar) | [10] |
-| [De Dueñas Gutiérrez, Francisco Jose](https://github.com/fradegut) | [10] |
-| [Jiménez Díaz, Daniel](https://github.com/danjimdia1) | [10] |
-| [Pérez Vélez, Manuel](https://github.com/manuelperez00) | [10] |
-| [Sánchez García, Manuel Jesús](https://github.com/manueljsanchezg) | [10] |
-| [Vargas Sáez, Pablo](https://github.com/paabloo15) | [10] |
+| [Clavijo Martínez Javier](https://github.com/Javclamar) | 10 |
+| [De Dueñas Gutiérrez, Francisco Jose](https://github.com/fradegut) | 10 |
+| [Jiménez Díaz, Daniel](https://github.com/danjimdia1) | 10 |
+| [Pérez Vélez, Manuel](https://github.com/manuelperez00) | 10 |
+| [Sánchez García, Manuel Jesús](https://github.com/manueljsanchezg) | 10 |
+| [Vargas Sáez, Pablo](https://github.com/paabloo15) | 10 |
 
 ## Enlaces de interés:
 * [Repositorio de código](https://github.com/EGC-2526-mermaidhub/mermaid-hub) 
@@ -26,12 +26,12 @@
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Work Item| Dificultad
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- |  ------------- | 
 [Clavijo Martínez Javier](https://github.com/Javclamar) | 70 | 48 | 2.923 | 23 | 7 | Evolving uvlhub into mermaidhub / Upload from Gthub - Zip | Mandatory / High |
-[De Dueñas Gutiérrez, Francisco Jose](https://github.com/fradegut) | HH | 9 | 827 | 8 | 4 | Rate limiting in login| Low |
+[De Dueñas Gutiérrez, Francisco Jose](https://github.com/fradegut) | 54 | 9 | 827 | 8 | 4 | Rate limiting in login| Low |
 [Jiménez Díaz, Daniel](https://github.com/danjimdia1) | 70 | 24 | 3.185 | 51 | 10 | Evolving uvlhub into mermaidhub / Upload from Gthub - Zip | Mandatory / High |
 [Pérez Vélez, Manuel](https://github.com/manuelperez00) | 64 | 20| 2.010 | 13 | 6 | Draft Dataset / Add donwload counter for datasets | Medium / Low |
 [Sánchez García, Manuel Jesús](https://github.com/manueljsanchezg) | 70 | 43 | 1.010 | 18| 18 | Automatic dataset recommendation / Fakenodo:simulate Zenodo | High / Mandatory |
 [Vargas Sáez, Pablo](https://github.com/paabloo15) | 60 | 20 | 956 | 20 | 7 | Add download counter for datasets / Trending datasets | Low / Medium |
-**TOTAL** | tHH  | 164 | 10.911 | tZZ | 49 | | H (2)/M(2)/L(2) |
+**TOTAL** | 388  | 164 | 10.911 | 133 | 49 | | H (2)/M(2)/L(2) |
 
 ## Resumen ejecutivo
 Mermaid-hub es un repositorio de diagramas mmd que ayuda a la gestión e interacción de estos con la comunidad, desarrollada con las técnicas y buenas prácticas que se enseñan en la asignatura Evolución y Gestión de la Configuración. Este documento resume muy brevemente los aspectos clave del proyecto: la metodología que se ha seguido durante el desarrollo, cambios realizados, diferentes entornos sobre los que se ha trabajado y la funcionalidad general de la aplicación.  
