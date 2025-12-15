@@ -543,7 +543,7 @@ El cambio propuesto consiste en modificar el **color de fondo del número de mod
 
 ---
 
-# Cambio de color de fondo del contador de modelos Mermaid
+### Cambio de color de fondo del contador de modelos Mermaid
 
 El cambio propuesto consiste en modificar el **color de fondo del número de modelos Mermaid** en un dataset. Actualmente es negro y se quiere cambiar a azul. A continuación se describe el flujo de trabajo completo, incluyendo bugfix y subida a producción.
 
